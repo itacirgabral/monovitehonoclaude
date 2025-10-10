@@ -1,5 +1,5 @@
 {
-  "name": "frontend",
+  "name": "@monovitehonoclaude/frontend",
   "version": "1.0.0",
   "type": "module",
   "scripts": {
@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@monovitehonoclaude/backend": "*",
     "hono": "^4.6.15",
     "@tanstack/react-query": "^5.62.8",
     "react": "^18.3.1",
