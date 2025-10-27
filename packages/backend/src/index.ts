@@ -58,6 +58,7 @@ const app = new Hono()
     const userInfo = {
       sub: result.payload.sub,
       email: result.payload.email,
+      email_verified: result.payload.email_verified,
       name: result.payload.name,
       given_name: result.payload.given_name,
       family_name: result.payload.family_name,

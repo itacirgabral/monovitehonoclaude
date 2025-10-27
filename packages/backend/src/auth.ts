@@ -9,6 +9,7 @@ const ZITADEL_CLIENT_ID = process.env.ZITADEL_CLIENT_ID || '';
 interface ZitadelTokenPayload {
   sub: string;
   email?: string;
+  email_verified?: boolean;
   name?: string;
   given_name?: string;
   family_name?: string;
@@ -99,12 +100,17 @@ export async function validateZitadelToken(token: string): Promise<ValidationRes
  * Format user info for console logging
  */
 export function formatUserInfo(payload: ZitadelTokenPayload): string {
+  const emailVerifiedStatus = payload.email_verified !== undefined
+    ? (payload.email_verified ? '✓ Verified' : '✗ Not Verified')
+    : 'Unknown';
+
   const info = [
     '╔══════════════════════════════════════════════════════════╗',
     '║                    USER AUTHENTICATED                    ║',
     '╠══════════════════════════════════════════════════════════╣',
     `║ User ID:   ${payload.sub.padEnd(43)}║`,
     payload.email ? `║ Email:     ${payload.email.padEnd(43)}║` : null,
+    payload.email ? `║ Verified:  ${emailVerifiedStatus.padEnd(43)}║` : null,
     payload.name ? `║ Name:      ${payload.name.padEnd(43)}║` : null,
     payload.given_name ? `║ Given:     ${payload.given_name.padEnd(43)}║` : null,
     payload.family_name ? `║ Family:    ${payload.family_name.padEnd(43)}║` : null,

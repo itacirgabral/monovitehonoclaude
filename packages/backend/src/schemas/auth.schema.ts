@@ -9,6 +9,7 @@ export const authValidateResponseSchema = z.object({
   user: z.object({
     sub: z.string(),
     email: z.string().optional(),
+    email_verified: z.boolean().optional(),
     name: z.string().optional(),
     given_name: z.string().optional(),
     family_name: z.string().optional(),
