@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { userManager } from '../config/auth';
 import { useAuth } from '../context/AuthContext';
@@ -8,8 +8,13 @@ function AuthCallback() {
   const { sendTokenToBackend } = useAuth();
   const [status, setStatus] = useState<'processing' | 'success' | 'error'>('processing');
   const [errorMessage, setErrorMessage] = useState<string>('');
+  const processedRef = useRef(false);
 
   useEffect(() => {
+    // Prevent callback from being processed twice (React Strict Mode in development)
+    if (processedRef.current) return;
+    processedRef.current = true;
+
     const handleCallback = async () => {
       try {
         // Handle the OAuth callback
@@ -19,10 +24,8 @@ function AuthCallback() {
           throw new Error('No access token received');
         }
 
-        console.log('OAuth callback successful, user:', user.profile);
-
-        // Send token to backend for validation
-        await sendTokenToBackend(user.access_token);
+        // Send ID token to backend for validation
+        await sendTokenToBackend(user.id_token!);
 
         setStatus('success');
 
